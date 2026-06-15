@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-production-playbook"
+version = "0.1.0"
+description = "A practical, offline playbook for taking LLMs to production: RAG, evaluation, guardrails, and cost/latency/security trade-offs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Santiago Santa María Morales" }]
+keywords = ["llm", "rag", "evaluation", "guardrails", "generative-ai", "production"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []  # core runs on the standard library only
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://santismm.com"
+Repository = "https://github.com/santismm/llm-production-playbook"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

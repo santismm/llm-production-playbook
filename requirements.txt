@@ -1,0 +1,7 @@
+# Core has no runtime dependencies — it runs on the Python standard library.
+# Development / CI:
+pytest>=8
+ruff>=0.6
+
+# This playbook is offline by design. If you later swap the deterministic
+# extractive answerer for a real model backend, add that provider's SDK here.

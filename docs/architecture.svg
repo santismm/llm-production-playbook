@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="'Inter','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#22d3ee"/>
+    </marker>
+    <style>
+      .bg{fill:#070a13}
+      .card{fill:#0b0f19;stroke:#2a3550;stroke-width:1.5}
+      .stage{fill:#0f1525;stroke:#22d3ee;stroke-width:1.5}
+      .cross{fill:#0b0f19;stroke:#10b981;stroke-width:1.5}
+      .ink{fill:#f8fafc}
+      .fg{fill:#dbe2ee}
+      .muted{fill:#93a1b8}
+      .faint{fill:#5d6b85}
+      .em{fill:#10b981}
+      .mono{font-family:'JetBrains Mono','SF Mono',monospace}
+      .h{font-weight:700}
+      .flow{stroke:#22d3ee;stroke-width:2;fill:none}
+      .grid{stroke:#1b2336;stroke-width:1}
+    </style>
+  </defs>
+
+  <rect class="bg" width="1000" height="600"/>
+  <g class="grid" opacity="0.5">
+    <line x1="0" y1="120" x2="1000" y2="120"/>
+    <line x1="0" y1="500" x2="1000" y2="500"/>
+  </g>
+
+  <text x="40" y="56" class="ink h" font-size="26">llm-production-playbook</text>
+  <text x="40" y="84" class="muted" font-size="15">A RAG pipeline is a small system: retrieve, ground, answer -- with guardrails, evals, and a cost model around it.</text>
+
+  <!-- The pipeline -->
+  <text x="500" y="170" text-anchor="middle" class="faint mono" font-size="12">THE PIPELINE  (offline, deterministic)</text>
+
+  <!-- Corpus -->
+  <rect class="card" x="40" y="195" width="150" height="90" rx="12"/>
+  <text x="115" y="230" text-anchor="middle" class="ink h" font-size="16">Corpus</text>
+  <text x="115" y="252" text-anchor="middle" class="muted" font-size="11">in-memory docs</text>
+  <text x="115" y="270" text-anchor="middle" class="faint mono" font-size="10">Document[]</text>
+
+  <!-- Retriever -->
+  <rect class="stage" x="245" y="195" width="170" height="90" rx="12"/>
+  <text x="330" y="228" text-anchor="middle" class="ink h" font-size="16">Retriever</text>
+  <text x="330" y="250" text-anchor="middle" class="muted" font-size="11">TF-IDF + cosine</text>
+  <text x="330" y="268" text-anchor="middle" class="faint mono" font-size="10">retrieve(q, k)</text>
+
+  <!-- Context -->
+  <rect class="card" x="470" y="195" width="150" height="90" rx="12"/>
+  <text x="545" y="230" text-anchor="middle" class="ink h" font-size="16">Context</text>
+  <text x="545" y="252" text-anchor="middle" class="muted" font-size="11">top-k chunks</text>
+  <text x="545" y="270" text-anchor="middle" class="faint mono" font-size="10">RetrievedChunk[]</text>
+
+  <!-- Answerer -->
+  <rect class="stage" x="675" y="195" width="170" height="90" rx="12"/>
+  <text x="760" y="228" text-anchor="middle" class="ink h" font-size="16">Answerer</text>
+  <text x="760" y="250" text-anchor="middle" class="muted" font-size="11">extractive (no LLM)</text>
+  <text x="760" y="268" text-anchor="middle" class="faint mono" font-size="10">generate(q, ctx)</text>
+
+  <!-- Answer out -->
+  <rect class="card" x="868" y="208" width="92" height="64" rx="12"/>
+  <text x="914" y="238" text-anchor="middle" class="ink h" font-size="15">Answer</text>
+  <text x="914" y="257" text-anchor="middle" class="muted" font-size="10">grounded</text>
+
+  <!-- Flow arrows -->
+  <line class="flow" x1="190" y1="240" x2="240" y2="240" marker-end="url(#arrow)"/>
+  <line class="flow" x1="415" y1="240" x2="465" y2="240" marker-end="url(#arrow)"/>
+  <line class="flow" x1="620" y1="240" x2="670" y2="240" marker-end="url(#arrow)"/>
+  <line class="flow" x1="845" y1="240" x2="863" y2="240" marker-end="url(#arrow)"/>
+
+  <!-- Cross-cutting concerns -->
+  <text x="500" y="360" text-anchor="middle" class="faint mono" font-size="12">CROSS-CUTTING  (around every request)</text>
+
+  <!-- Guardrails -->
+  <rect class="cross" x="60" y="390" width="270" height="90" rx="12"/>
+  <text x="80" y="420" class="em h mono" font-size="11">GUARDRAILS</text>
+  <text x="80" y="444" class="fg" font-size="13">Input: PII redaction, injection check</text>
+  <text x="80" y="464" class="fg" font-size="13">Output: length, blocklist, grounding</text>
+
+  <!-- Evaluation -->
+  <rect class="cross" x="365" y="390" width="270" height="90" rx="12"/>
+  <text x="385" y="420" class="em h mono" font-size="11">EVALUATION</text>
+  <text x="385" y="444" class="fg" font-size="13">Groundedness, context precision</text>
+  <text x="385" y="464" class="fg" font-size="13">Exact / substring match, pass rates</text>
+
+  <!-- Cost / Latency -->
+  <rect class="cross" x="670" y="390" width="270" height="90" rx="12"/>
+  <text x="690" y="420" class="em h mono" font-size="11">COST / LATENCY</text>
+  <text x="690" y="444" class="fg" font-size="13">Token spend per tier, throughput</text>
+  <text x="690" y="464" class="fg" font-size="13">frontier / mid / small (illustrative)</text>
+
+  <!-- connectors from pipeline to cross-cutting band -->
+  <line class="grid" x1="195" y1="285" x2="195" y2="390" stroke-dasharray="4 4" opacity="0.7"/>
+  <line class="grid" x1="500" y1="285" x2="500" y2="390" stroke-dasharray="4 4" opacity="0.7"/>
+  <line class="grid" x1="805" y1="285" x2="805" y2="390" stroke-dasharray="4 4" opacity="0.7"/>
+
+  <text x="40" y="540" class="faint" font-size="12">Python 3.10+  &amp;  standard library only  --  no API keys, no network.</text>
+  <text x="960" y="540" text-anchor="end" class="faint mono" font-size="12">santismm.com</text>
+</svg>
